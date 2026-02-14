@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Formatter — PowerShell &amp; VBA</title>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/editor.css">
+    <link rel="stylesheet" href="css/report.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-left">
+            <span class="app-logo" aria-hidden="true">&#128396;</span>
+            <h1 class="app-title">Code Formatter</h1>
+            <span class="app-subtitle">PowerShell &amp; VBA</span>
+        </div>
+        <div class="header-right">
+            <div class="language-selector-wrapper">
+                <label for="language-select" class="sr-only">Language</label>
+                <select id="language-select" class="language-selector">
+                    <option value="auto">Auto-detect</option>
+                    <option value="powershell">PowerShell</option>
+                    <option value="vba">VBA</option>
+                </select>
+            </div>
+            <button id="format-btn" class="btn btn-primary" type="button">
+                <span class="btn-label">&#9654; Format</span>
+            </button>
+            <button id="theme-toggle" class="btn btn-icon" type="button" title="Toggle theme" aria-label="Toggle theme">
+                <span class="theme-icon-dark">&#9790;</span>
+                <span class="theme-icon-light">&#9728;</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-main">
+
+        <!-- Left Panel: Input -->
+        <section class="panel panel-input" aria-label="Code input">
+            <div class="panel-header">
+                <h2 class="panel-title">Paste Your Code</h2>
+                <div class="panel-actions">
+                    <button id="btn-clear" class="btn btn-sm" type="button">Clear</button>
+                    <button id="btn-sample-ps" class="btn btn-sm" type="button">Sample PS</button>
+                    <button id="btn-sample-vba" class="btn btn-sm" type="button">Sample VBA</button>
+                </div>
+            </div>
+            <div id="editor-container" class="editor-container"></div>
+        </section>
+
+        <!-- Right Panel: Output -->
+        <section class="panel panel-output" aria-label="Formatted output">
+            <div class="panel-header">
+                <nav id="output-tabs" class="tabs" role="tablist" aria-label="Output tabs">
+                    <button class="tab active" role="tab" aria-selected="true" aria-controls="tab-formatted" data-tab="formatted">Formatted</button>
+                    <button class="tab" role="tab" aria-selected="false" aria-controls="tab-diff" data-tab="diff">Diff</button>
+                </nav>
+                <div class="panel-actions">
+                    <button id="btn-copy" class="btn btn-sm" type="button">Copy</button>
+                    <button id="btn-download" class="btn btn-sm" type="button">Download</button>
+                </div>
+            </div>
+
+            <div id="tab-formatted" class="tab-content active" role="tabpanel">
+                <div id="formatted-container" class="editor-container"></div>
+            </div>
+
+            <div id="tab-diff" class="tab-content" role="tabpanel">
+                <div id="diff-container" class="editor-container"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <span id="footer-info" class="footer-item">Paste code &amp; click Format</span>
+        <span id="footer-time" class="footer-item"></span>
+        <span id="footer-version" class="footer-item">v1.0.0</span>
+    </footer>
+
+    <!-- Monaco Editor Loader -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs/loader.js"></script>
+    <script>
+        require.config({
+            paths: {
+                vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.44.0/min/vs'
+            }
+        });
+    </script>
+
+    <!-- Application -->
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

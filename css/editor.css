@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Monaco Editor Styles
+   ========================================================================== */
+
+.editor-container {
+    position: relative;
+    flex: 1;
+    min-height: 300px;
+    overflow: hidden;
+}
+
+/* Ensure Monaco fills its container */
+.editor-container .monaco-editor {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.editor-container .monaco-editor .overflow-guard {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* --------------------------------------------------------------------------
+   Monaco Scrollbar Overrides
+   -------------------------------------------------------------------------- */
+
+.monaco-editor .scrollbar .slider {
+    background: var(--scrollbar-thumb) !important;
+    border-radius: var(--radius-sm) !important;
+}
+
+.monaco-editor .scrollbar .slider:hover {
+    background: var(--scrollbar-thumb-hover) !important;
+}
+
+.monaco-editor .scrollbar > .arrow-background {
+    display: none !important;
+}
+
+/* Minimap border */
+.monaco-editor .minimap {
+    border-left: 1px solid var(--color-border);
+}
+
+/* Match bracket highlight */
+.monaco-editor .bracket-match {
+    border-color: var(--color-primary) !important;
+}
+
+/* Selection colour */
+.monaco-editor .selected-text {
+    background-color: var(--color-primary-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Diff Editor Specific
+   -------------------------------------------------------------------------- */
+
+.monaco-diff-editor .editor.modified {
+    border-left: 1px solid var(--color-border);
+}
+
+.monaco-diff-editor .insert-sign,
+.monaco-diff-editor .char-insert {
+    background-color: var(--color-success-muted) !important;
+}
+
+.monaco-diff-editor .delete-sign,
+.monaco-diff-editor .char-delete {
+    background-color: var(--color-error-muted) !important;
+}
